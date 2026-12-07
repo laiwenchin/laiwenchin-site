@@ -6,7 +6,7 @@ nav ul { display: flex; flex-wrap: nowrap; gap: 14px; list-style: none; }
 nav ul li { white-space: nowrap; flex: 0 0 auto; }
 nav .logo {
   font-family: "Caveat Brush", "Bradley Hand", "Segoe Script", "Brush Script MT", cursive;
-  font-size: 26px; font-weight: 400; letter-spacing: .05em; cursor: pointer;
+  font-size: 32px; font-weight: 400; letter-spacing: .05em; cursor: pointer;
   background: none; border: 0; color: var(--accent); line-height: 1.2;
   border-bottom: 1px dashed var(--accent); padding-bottom: 2px;
 }
@@ -31,6 +31,7 @@ footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
 }
 
@@ -38,7 +39,7 @@ footer {
   nav .wrap { padding: 12px 16px; gap: 10px; }
   nav ul { gap: 10px; }
   nav ul a { font-size: 12px; }
-  nav .logo { font-size: 22px; }
+  nav .logo { font-size: 28px; }
 }
 
 .drawer-overlay {
@@ -86,15 +87,13 @@ body.drawer-open .drawer { transform: translateX(0); }
   width: fit-content;
   margin-left: auto;
   display: flex; align-items: center; gap: 10px;
-  background: #fff; border: 1px solid var(--line); border-radius: 12px;
-  padding: 8px 12px; font-size: 12px; color: var(--sub);
-  box-shadow: 0 4px 14px rgba(31,31,31,.08);
+  padding: 0; font-size: 13px; color: var(--sub);
 }
 .auth-account-email {
   max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .auth-account-logout {
   border: 0; background: none; color: var(--accent); cursor: pointer;
-  font-size: 12px; padding: 0; white-space: nowrap;
+  font-size: 13px; padding: 0; white-space: nowrap;
 }
 .hidden { display: none; }
