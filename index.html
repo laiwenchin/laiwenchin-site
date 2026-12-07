@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>laiwenchin · 个人主页</title>
+  <style>
+    :root {
+      --bg: #f7f5f1;
+      --ink: #1f1f1f;
+      --sub: #6b6b6b;
+      --line: #e2ddd3;
+      --accent: #8a6d3b;
+      --card: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    nav {
+      position: sticky; top: 0; background: rgba(247,245,241,.9);
+      backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+    }
+    nav .wrap {
+      max-width: 900px; margin: 0 auto; padding: 16px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    nav .logo { font-weight: 700; letter-spacing: .05em; }
+    nav ul { display: flex; gap: 24px; list-style: none; }
+    nav a { color: var(--sub); text-decoration: none; font-size: 15px; }
+    nav a:hover { color: var(--ink); }
+    header {
+      max-width: 900px; margin: 0 auto; padding: 80px 24px 40px;
+    }
+    header h1 { font-size: 40px; letter-spacing: .02em; }
+    header p.tagline { color: var(--sub); margin-top: 16px; font-size: 18px; }
+    section { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+    section h2 {
+      font-size: 22px; margin-bottom: 20px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      overflow: hidden;
+    }
+    .card .thumb {
+      aspect-ratio: 4/3; background: #ece7dc;
+      display: flex; align-items: center; justify-content: center; color: var(--sub);
+      font-size: 14px;
+    }
+    .card .body { padding: 16px; }
+    .card .body h3 { font-size: 16px; margin-bottom: 6px; }
+    .card .body p { color: var(--sub); font-size: 14px; }
+    .about p { color: var(--sub); max-width: 640px; }
+    .blog .post { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .blog .post:last-child { border-bottom: none; }
+    .blog .post h3 { font-size: 17px; }
+    .blog .post span { color: var(--sub); font-size: 13px; }
+    .contact { display: flex; gap: 20px; flex-wrap: wrap; }
+    .contact a { color: var(--accent); text-decoration: none; }
+    footer { max-width: 900px; margin: 0 auto; padding: 32px 24px 56px; color: var(--sub); font-size: 13px; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 30px; }
+      nav ul { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <div class="logo">laiwenchin</div>
+      <ul>
+        <li><a href="#works">作品</a></li>
+        <li><a href="#about">关于</a></li>
+        <li><a href="#blog">日记</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <h1>你好，我是 laiwenchin</h1>
+    <p class="tagline">广告艺术设计 · 这里放我的设计作品、个人介绍与随笔记录。</p>
+  </header>
+
+  <section id="works">
+    <h2>作品展示</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="thumb">作品图片位</div>
+        <div class="body">
+          <h3>项目名称一</h3>
+          <p>设计类型 / 简短介绍，替换成你的作品说明。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="thumb">作品图片位</div>
+        <div class="body">
+          <h3>项目名称二</h3>
+          <p>设计类型 / 简短介绍，替换成你的作品说明。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="thumb">作品图片位</div>
+        <div class="body">
+          <h3>项目名称三</h3>
+          <p>设计类型 / 简短介绍，替换成你的作品说明。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>关于我</h2>
+    <p>在这里写一段自我介绍：专业方向、擅长的设计内容、兴趣方向和经历。后续可以补充作品链接、使用工具和学习经历。</p>
+  </section>
+
+  <section id="blog" class="blog">
+    <h2>日记 / 随笔</h2>
+    <div class="post">
+      <h3>第一篇文章标题</h3>
+      <span>2026-12-07</span>
+      <p>文章内容占位，之后在这里更新随笔和动态。</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>联系</h2>
+    <div class="contact">
+      <a href="mailto:your@email.com">邮箱</a>
+      <a href="https://github.com/laiwenqin">GitHub</a>
+      <a href="#">社交账号（待替换）</a>
+    </div>
+  </section>
+
+  <footer>© 2026 laiwenchin · Built with GitHub Pages</footer>
+</body>
+</html>
