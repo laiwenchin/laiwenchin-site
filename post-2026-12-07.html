@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,7 +19,6 @@
       backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
     }
     nav .wrap { max-width: 900px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
-    nav .logo { font-weight: 700; letter-spacing: .05em; }
     nav ul { display: flex; gap: 24px; list-style: none; }
     nav a { color: var(--sub); text-decoration: none; font-size: 15px; }
     nav a:hover { color: var(--ink); }
@@ -31,11 +30,12 @@
     footer { max-width: 900px; margin: 0 auto; padding: 32px 24px 56px; color: var(--sub); font-size: 13px; }
     @media (max-width: 600px) { nav ul { gap: 14px; } }
   </style>
+  <link rel="stylesheet" href="assets/auth.css" />
 </head>
 <body>
   <nav>
     <div class="wrap">
-      <div class="logo">laiwenchin</div>
+      <button class="logo" type="button" aria-label="打開登入與註冊">laiwenchin</button>
       <ul>
         <li><a href="index.html#blog">返回日記</a></li>
       </ul>
@@ -50,5 +50,34 @@
   </article>
 
   <footer>© 2026 laiwenchin · 個人主頁</footer>
+
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="authDrawer" aria-label="登入與註冊側邊欄">
+    <button class="drawer-close" type="button" id="drawerClose" aria-label="關閉側邊欄">×</button>
+    <h3>註冊 / 登入</h3>
+    <div class="tabs">
+      <button type="button" id="loginTab" class="active">登入</button>
+      <button type="button" id="registerTab">註冊</button>
+    </div>
+    <form id="authForm" novalidate>
+      <div class="field">
+        <label for="emailInput">電子郵件</label>
+        <input type="email" id="emailInput" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="passwordInput">密碼</label>
+        <input type="password" id="passwordInput" autocomplete="current-password" minlength="6" required />
+      </div>
+      <button type="submit" class="auth-submit" id="authSubmit">登入</button>
+      <p class="auth-status" id="authStatus"></p>
+    </form>
+    <div class="user-panel hidden" id="userPanel">
+      <p>已登入：<span id="userEmail"></span></p>
+      <button type="button" class="logout-btn" id="logoutBtn">登出</button>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/auth.js"></script>
 </body>
 </html>
