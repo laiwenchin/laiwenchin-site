@@ -77,6 +77,9 @@
 
     .contact { display: flex; gap: 20px; flex-wrap: wrap; }
     .contact a { color: var(--accent); text-decoration: none; }
+    .comment-note { color: var(--sub); font-size: 13px; margin: -8px 0 16px; }
+    .comment-fallback { color: var(--sub); font-size: 13px; margin-top: 12px; }
+    #echothread { min-height: 120px; }
     footer { max-width: 900px; margin: 0 auto; padding: 32px 24px 56px; color: var(--sub); font-size: 13px; }
 
     @media (max-width: 600px) {
@@ -95,6 +98,7 @@
         <li><a href="#about">關於我</a></li>
         <li><a href="#blog">日記</a></li>
         <li><a href="#contact">聯繫</a></li>
+        <li><a href="#comments">留言</a></li>
       </ul>
     </div>
   </nav>
@@ -142,6 +146,26 @@
       <a href="https://y.music.163.com/m/user?id=3304303562&dlt=0846&app_version=9.6.40">音樂賬號 </a>
       <a href="https://v.douyin.com/_5z5Bnw2lDc/" target="_blank" rel="noopener">社交媒體</a>
     </div>
+  </section>
+
+  <section id="comments">
+    <h2>留言</h2>
+    <p class="comment-note">需要魔法上網</p>
+    <div id="echothread"
+      data-shortname="laiwenchin"
+      data-api-key="HFmRMWJGp1xP_5dDmTWmJyZppW5x-JRDUdddtwJjE3g">
+    </div>
+    <p class="comment-fallback" id="echothreadFallback" hidden>留言區載入失敗，請確認網路後稍後再試。</p>
+    <script src="https://cdn.echothread.io/widget.js" id="echothreadScript" async></script>
+    <script>
+      (function () {
+        var script = document.getElementById("echothreadScript");
+        var fallback = document.getElementById("echothreadFallback");
+        script.addEventListener("error", function () {
+          fallback.hidden = false;
+        });
+      })();
+    </script>
   </section>
 
   <footer>© 2026 laiwenchin · 個人主頁</footer>
