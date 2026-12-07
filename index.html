@@ -72,6 +72,7 @@
     .blog .post span { color: var(--sub); font-size: 13px; }
     .contact { display: flex; gap: 20px; flex-wrap: wrap; }
     .contact a { color: var(--accent); text-decoration: none; }
+    .comment-section { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
     footer { max-width: 900px; margin: 0 auto; padding: 32px 24px 56px; color: var(--sub); font-size: 13px; }
     @media (max-width: 600px) {
       header h1 { font-size: 30px; }
@@ -146,6 +147,25 @@
     </div>
   </section>
 
+  <section class="comment-section" id="comments">
+    <h2>留言</h2>
+    <div id="vcomment"></div>
+  </section>
+
   <footer>© 2026 laiwenchin · 個人主頁</footer>
+
+  <script src="//unpkg.com/valine/dist/Valine.min.js"></script>
+  <script>
+    new Valine({
+      el: '#vcomment',
+      appId: '在此填入 LeanCloud AppID',
+      appKey: '在此填入 LeanCloud AppKey',
+      placeholder: '留下你的話…',
+      avatar: 'mp',
+      meta: ['nick', 'mail'],
+      pageSize: 10,
+      lang: 'zh-CN'
+    });
+  </script>
 </body>
 </html>
