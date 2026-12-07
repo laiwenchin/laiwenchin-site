@@ -135,4 +135,4 @@ if (authClient) {
   authClient.auth.getSession().then(({ data }) => updateSession(data.session));
 }
 
-setMode(login = "login");
+setMode("login");
