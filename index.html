@@ -53,34 +53,27 @@
       font-size: 14px;
     }
     .card .thumb img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto;
-}
-
+      max-width: 100%; max-height: 100%; width: auto; height: auto;
+      object-fit: contain; display: block; margin: 0 auto;
+    }
     .card .body { padding: 16px; }
     .card .body h3 { font-size: 16px; margin-bottom: 6px; }
     .card .body p { color: var(--sub); font-size: 14px; }
     .about p { color: var(--sub); max-width: 640px; }
 
-    .blog-list { list-style: none; }
-    .blog-item { border-bottom: 1px solid var(--line); }
-    .blog-item:last-child { border-bottom: none; }
-    .blog-summary {
-      width: 100%; background: none; border: none; cursor: pointer;
+    .feature-post { padding: 8px 0 24px; }
+    .feature-post h3 { font-size: 19px; margin-bottom: 6px; }
+    .feature-post .date { color: var(--sub); font-size: 13px; display: block; margin-bottom: 12px; }
+    .feature-post p { color: var(--sub); font-size: 14px; max-width: 640px; }
+
+    .post-list { list-style: none; border-top: 1px solid var(--line); }
+    .post-list li { border-bottom: 1px solid var(--line); }
+    .post-list a {
       display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-      padding: 18px 0; color: var(--ink); font: inherit; text-align: left;
+      padding: 16px 0; color: var(--ink); text-decoration: none;
     }
-    .blog-summary .title { font-size: 17px; }
-    .blog-summary .date { color: var(--sub); font-size: 13px; white-space: nowrap; }
-    .blog-summary .arrow { color: var(--sub); font-size: 13px; margin-left: 8px; }
-    .blog-body { display: none; padding: 0 0 18px; color: var(--sub); font-size: 14px; }
-    .blog-item.open .blog-body { display: block; }
-    .blog-item.open .arrow { transform: rotate(90deg); }
+    .post-list .post-title { font-size: 16px; }
+    .post-list .post-date { color: var(--sub); font-size: 13px; white-space: nowrap; }
 
     .contact { display: flex; gap: 20px; flex-wrap: wrap; }
     .contact a { color: var(--accent); text-decoration: none; }
@@ -143,20 +136,25 @@
 
   <section id="blog" class="blog">
     <h2>日記 / 隨筆</h2>
-    <ul class="blog-list">
-      <li class="blog-item open">
-        <button class="blog-summary" type="button">
-          <span class="title">那是兩千零八年的一個潮濕下午⋯⋯<span class="arrow">›</span></span>
-          <span class="date">2008-3-12</span>
-        </button>
-        <div class="blog-body">文章內容佔位，之後在這裡更新隨筆和動態。</div>
+
+    <article class="feature-post">
+      <h3>那是兩千零八年的一個潮濕下午⋯⋯</h3>
+      <span class="date">2008-3-12</span>
+      <p>文章內容佔位，之後在這裡更新隨筆和動態。</p>
+    </article>
+
+    <ul class="post-list">
+      <li>
+        <a href="post-2008-03-12.html">
+          <span class="post-title">那是兩千零八年的一個潮濕下午⋯⋯</span>
+          <span class="post-date">2008-3-12</span>
+        </a>
       </li>
-      <li class="blog-item">
-        <button class="blog-summary" type="button">
-          <span class="title">第二篇日記標題<span class="arrow">›</span></span>
-          <span class="date">2026-12-7</span>
-        </button>
-        <div class="blog-body">在這裡填寫這一天的正文內容。</div>
+      <li>
+        <a href="post-2026-12-07.html">
+          <span class="post-title">第二篇日記標題</span>
+          <span class="post-date">2026-12-7</span>
+        </a>
       </li>
     </ul>
   </section>
@@ -170,13 +168,5 @@
   </section>
 
   <footer>© 2026 laiwenchin · 個人主頁</footer>
-
-  <script>
-    document.querySelectorAll(".blog-summary").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        btn.closest(".blog-item").classList.toggle("open");
-      });
-    });
-  </script>
 </body>
 </html>
