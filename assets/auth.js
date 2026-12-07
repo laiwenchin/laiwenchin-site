@@ -11,6 +11,8 @@ const registerTab = document.getElementById("registerTab");
 const authForm = document.getElementById("authForm");
 const emailInput = document.getElementById("emailInput");
 const passwordInput = document.getElementById("passwordInput");
+const usernameField = document.getElementById("usernameField");
+const usernameInput = document.getElementById("usernameInput");
 const authSubmit = document.getElementById("authSubmit");
 const authStatus = document.getElementById("authStatus");
 const userPanel = document.getElementById("userPanel");
@@ -38,17 +40,21 @@ function setMode(nextMode) {
   registerTab.classList.toggle("active", mode === "register");
   authSubmit.textContent = mode === "login" ? "登入" : "註冊";
   passwordInput.autocomplete = mode === "login" ? "current-password" : "new-password";
+  usernameField.classList.toggle("hidden", mode === "login");
+  if (mode === "login") usernameInput.value = "";
   authStatus.textContent = authClient ? "" : "認證服務尚未配置，目前僅顯示介面。";
 }
 
 function updateSession(session) {
   if (session && session.user) {
     const email = session.user.email || "";
+    const metadata = session.user.user_metadata || {};
+    const displayName = metadata.username || (email ? email.split("@")[0] : "訪客");
     userPanel.classList.remove("hidden");
     authForm.classList.add("hidden");
-    userEmail.textContent = email;
+    userEmail.textContent = displayName;
     accountBar.classList.remove("hidden");
-    accountEmail.textContent = `Hello, ${email}`;
+    accountEmail.textContent = `Hello, ${displayName}`;
     accountEmail.title = email;
   } else {
     userPanel.classList.add("hidden");
@@ -62,6 +68,7 @@ async function handleLogout() {
   await authClient.auth.signOut();
   updateSession(null);
   authForm.reset();
+  usernameInput.value = "";
   authStatus.textContent = "已登出";
 }
 
@@ -84,6 +91,13 @@ authForm.addEventListener("submit", async (event) => {
 
   const email = emailInput.value.trim();
   const password = passwordInput.value;
+  const username = usernameInput.value.trim();
+
+  if (mode === "register" && !username) {
+    authStatus.textContent = "請填寫使用者名稱";
+    return;
+  }
+
   authStatus.textContent = "處理中…";
 
   try {
@@ -96,7 +110,11 @@ authForm.addEventListener("submit", async (event) => {
       authStatus.textContent = "登入成功";
       updateSession(data.session);
     } else {
-      const { data, error } = await authClient.auth.signUp({ email, password });
+      const { data, error } = await authClient.auth.signUp({
+        email,
+        password,
+        options: { data: { username } }
+      });
       if (error) {
         authStatus.textContent = error.message;
         return;
@@ -117,4 +135,4 @@ if (authClient) {
   authClient.auth.getSession().then(({ data }) => updateSession(data.session));
 }
 
-setMode("login");
+setMode(login = "login");
