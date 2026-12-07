@@ -17,6 +17,13 @@ const userPanel = document.getElementById("userPanel");
 const userEmail = document.getElementById("userEmail");
 const logoutBtn = document.getElementById("logoutBtn");
 
+const accountBar = document.createElement("div");
+accountBar.className = "auth-account-bar hidden";
+accountBar.innerHTML = '<span class="auth-account-email"></span><button type="button" class="auth-account-logout">登出</button>';
+document.body.appendChild(accountBar);
+const accountEmail = accountBar.querySelector(".auth-account-email");
+const accountLogout = accountBar.querySelector(".auth-account-logout");
+
 let mode = "login";
 const authClient = window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY
   ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
@@ -36,13 +43,26 @@ function setMode(nextMode) {
 
 function updateSession(session) {
   if (session && session.user) {
+    const email = session.user.email || "";
     userPanel.classList.remove("hidden");
     authForm.classList.add("hidden");
-    userEmail.textContent = session.user.email || "";
+    userEmail.textContent = email;
+    accountBar.classList.remove("hidden");
+    accountEmail.textContent = `Hello, ${email}`;
+    accountEmail.title = email;
   } else {
     userPanel.classList.add("hidden");
     authForm.classList.remove("hidden");
+    accountBar.classList.add("hidden");
   }
+}
+
+async function handleLogout() {
+  if (!authClient) return;
+  await authClient.auth.signOut();
+  updateSession(null);
+  authForm.reset();
+  authStatus.textContent = "已登出";
 }
 
 logo.addEventListener("click", openDrawer);
@@ -89,13 +109,8 @@ authForm.addEventListener("submit", async (event) => {
   }
 });
 
-logoutBtn.addEventListener("click", async () => {
-  if (!authClient) return;
-  await authClient.auth.signOut();
-  updateSession(null);
-  authForm.reset();
-  authStatus.textContent = "已登出";
-});
+logoutBtn.addEventListener("click", handleLogout);
+accountLogout.addEventListener("click", handleLogout);
 
 if (authClient) {
   authClient.auth.onAuthStateChange((_event, session) => updateSession(session));
