@@ -1,14 +1,20 @@
-@import url("https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat+Brush&display=swap");
 
 nav { z-index: 50; }
+nav .wrap { gap: 12px; }
+nav ul { display: flex; flex-wrap: nowrap; gap: 14px; list-style: none; }
+nav ul li { white-space: nowrap; flex: 0 0 auto; }
 nav .logo {
-  font-family: "Shadows Into Light", "Bradley Hand", "Segoe Script", "Brush Script MT", cursive;
-  font-size: 26px; font-weight: 400; letter-spacing: .06em; cursor: pointer;
+  font-family: "Caveat Brush", "Bradley Hand", "Segoe Script", "Brush Script MT", cursive;
+  font-size: 26px; font-weight: 400; letter-spacing: .05em; cursor: pointer;
   background: none; border: 0; color: var(--accent); line-height: 1.2;
   border-bottom: 1px dashed var(--accent); padding-bottom: 2px;
 }
 nav .logo:hover { opacity: .75; }
 @media (max-width: 600px) {
+  nav .wrap { padding: 12px 16px; gap: 10px; }
+  nav ul { gap: 10px; }
+  nav ul a { font-size: 12px; }
   nav .logo { font-size: 22px; }
 }
 .drawer-overlay {
