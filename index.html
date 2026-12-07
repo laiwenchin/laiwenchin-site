@@ -149,23 +149,13 @@
 
   <section class="comment-section" id="comments">
     <h2>留言</h2>
-    <div id="vcomment"></div>
+    <div id="echothread"
+      data-shortname="laiwenchin"
+      data-api-key="J0QHVfN59AZ11awQd5Db1_A6w6pY086YJ9rPd2NnXKI"
+    ></div>
+    <script src="https://cdn.echothread.io/widget.js" async></script>
   </section>
 
   <footer>© 2026 laiwenchin · 個人主頁</footer>
-
-  <script src="//unpkg.com/valine/dist/Valine.min.js"></script>
-  <script>
-    new Valine({
-      el: '#vcomment',
-      appId: '在此填入 LeanCloud AppID',
-      appKey: '在此填入 LeanCloud AppKey',
-      placeholder: '留下你的話…',
-      avatar: 'mp',
-      meta: ['nick', 'mail'],
-      pageSize: 10,
-      lang: 'zh-CN'
-    });
-  </script>
 </body>
 </html>
