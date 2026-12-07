@@ -18,11 +18,12 @@ const authStatus = document.getElementById("authStatus");
 const userPanel = document.getElementById("userPanel");
 const userEmail = document.getElementById("userEmail");
 const logoutBtn = document.getElementById("logoutBtn");
+const footer = document.querySelector("footer");
 
 const accountBar = document.createElement("div");
 accountBar.className = "auth-account-bar hidden";
 accountBar.innerHTML = '<span class="auth-account-email"></span><button type="button" class="auth-account-logout">登出</button>';
-document.body.appendChild(accountBar);
+footer.appendChild(accountBar);
 const accountEmail = accountBar.querySelector(".auth-account-email");
 const accountLogout = accountBar.querySelector(".auth-account-logout");
 
