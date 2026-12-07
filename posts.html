@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>日記 · laiwenchin</title>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>日記 · laiwenchin</title>
   <style>
     :root { --bg:#b8e3f4; --ink:#1f1f1f; --sub:#6b6b6b; --line:#b8e3f4; --accent:#8a6d3b; --card:#ffffff81; }
     * { margin:0; padding:0; box-sizing:border-box; }
@@ -25,34 +23,24 @@
     footer { max-width:900px; margin:0 auto; padding:32px 24px 56px; color:var(--sub); font-size:13px; }
     @media (max-width:600px) { nav ul { gap:14px; } }
   </style>
-  <link rel="stylesheet" href="assets/auth.css?v=20261207c" />
+  <link rel="stylesheet" href="assets/auth.css?v=20261208d" />
 </head>
 <body>
   <nav><div class="wrap"><button class="logo" type="button" aria-label="打開登入與註冊">laiwenchin</button><ul><li><a href="index.html#blog">返回主頁</a></li></ul></div></nav>
-  <section>
-    <a class="back" href="index.html#blog">‹ 返回主頁日記</a>
-    <h1>日記 / 隨筆</h1>
-    <ul class="post-list">
-      <li><a href="post-2008-03-12.html"><span class="post-title">那是兩千零八年的一個潮濕下午⋯⋯</span><span class="post-date">2008-3-12</span></a></li>
-      <li><a href="post-2026-12-07.html"><span class="post-title">一切的開始</span><span class="post-date">2026-12-7</span></a></li>
-    </ul>
-  </section>
+  <section><a class="back" href="index.html#blog">‹ 返回主頁日記</a><h1>日記 / 隨筆</h1><ul class="post-list"><li><a href="post-2008-03-12.html"><span class="post-title">那是兩千零八年的一個潮濕下午⋯⋯</span><span class="post-date">2008-3-12</span></a></li><li><a href="post-2026-12-07.html"><span class="post-title">一切的開始</span><span class="post-date">2026-12-7</span></a></li></ul></section>
   <footer>© 2026 laiwenchin · 個人主頁</footer>
   <div class="drawer-overlay" id="drawerOverlay"></div>
   <aside class="drawer" id="authDrawer" aria-label="登入與註冊側邊欄">
-    <button class="drawer-close" type="button" id="drawerClose" aria-label="關閉側邊欄">×</button>
-    <h3>註冊 / 登入</h3>
+    <button class="drawer-close" type="button" id="drawerClose" aria-label="關閉側邊欄">×</button><h3>註冊 / 登入</h3>
     <div class="tabs"><button type="button" id="loginTab" class="active">登入</button><button type="button" id="registerTab">註冊</button></div>
     <form id="authForm" novalidate>
       <div class="field"><label for="emailInput">電子郵件</label><input type="email" id="emailInput" autocomplete="email" required /></div>
       <div class="field hidden" id="usernameField"><label for="usernameInput">使用者名稱</label><input type="text" id="usernameInput" autocomplete="username" maxlength="20" /></div>
       <div class="field"><label for="passwordInput">密碼</label><input type="password" id="passwordInput" autocomplete="current-password" minlength="6" required /></div>
-      <button type="submit" class="auth-submit" id="authSubmit">登入</button>
-      <p class="auth-status" id="authStatus"></p>
+      <button type="submit" class="auth-submit" id="authSubmit">登入</button><p class="auth-status" id="authStatus"></p>
     </form>
     <div class="user-panel hidden" id="userPanel"><p>已登入：<span id="userEmail"></span></p><button type="button" class="logout-btn" id="logoutBtn">登出</button></div>
   </aside>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/auth.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/auth.js?v=20261208d"></script>
 </body>
 </html>
