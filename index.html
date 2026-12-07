@@ -5,205 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>laiwenchin · 個人主頁</title>
   <style>
-    :root {
-      --bg: #b8e3f4;
-      --ink: #1f1f1f;
-      --sub: #6b6b6b;
-      --line: #b8e3f4;
-      --accent: #8a6d3b;
-      --card: #ffffff81;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.7;
-    }
-    nav {
-      position: sticky; top: 0; background: rgba(247,245,241,.9);
-      backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
-      z-index: 50;
-    }
-    nav .wrap {
-      max-width: 900px; margin: 0 auto; padding: 16px 24px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    nav ul { display: flex; gap: 24px; list-style: none; }
-    nav a { color: var(--sub); text-decoration: none; font-size: 15px; }
-    nav a:hover { color: var(--ink); }
-    header {
-      max-width: 900px; margin: 0 auto; padding: 80px 24px 40px;
-    }
-    header h1 { font-size: 40px; letter-spacing: .02em; }
-    header p.tagline { color: var(--sub); margin-top: 16px; font-size: 18px; }
-    section {
-      max-width: 900px; margin: 0 auto; padding: 40px 24px;
-      scroll-margin-top: 96px;
-    }
-    section h2 {
-      font-size: 22px; margin-bottom: 20px; padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-      overflow: hidden;
-    }
-    .card .thumb {
-      aspect-ratio: 4/3; background: #ffffff81;
-      display: flex; align-items: center; justify-content: center; color: var(--sub);
-      font-size: 14px;
-    }
-    .card .thumb img {
-      max-width: 100%; max-height: 100%; width: auto; height: auto;
-      object-fit: contain; display: block; margin: 0 auto;
-    }
-    .card .body { padding: 16px; }
-    .card .body h3 { font-size: 16px; margin-bottom: 6px; }
-    .card .body p { color: var(--sub); font-size: 14px; }
-    .about p { color: var(--sub); max-width: 640px; }
-
-    .feature-card { max-width: 340px; }
-    .feature-card .body { padding: 12px; }
-    .feature-card .body h3 { font-size: 15px; }
-    .feature-card .body p { font-size: 13px; }
-
-    .feature-post { padding: 8px 0 20px; }
-    .feature-post h3 { font-size: 19px; margin-bottom: 6px; }
-    .feature-post .date { color: var(--sub); font-size: 13px; display: block; margin-bottom: 12px; }
-    .feature-post p { color: var(--sub); font-size: 14px; max-width: 640px; }
-    .more-posts { display: inline-block; color: var(--accent); text-decoration: none; font-size: 14px; }
-
-    .contact { display: flex; gap: 20px; flex-wrap: wrap; }
-    .contact a { color: var(--accent); text-decoration: none; }
-    .comment-note { color: var(--sub); font-size: 13px; margin: -8px 0 16px; }
-    .comment-fallback { color: var(--sub); font-size: 13px; margin-top: 12px; }
-    #echothread { min-height: 120px; }
-    footer { max-width: 900px; margin: 0 auto; padding: 32px 24px 56px; color: var(--sub); font-size: 13px; }
-
-    @media (max-width: 600px) {
-      header h1 { font-size: 30px; }
-      nav ul { gap: 14px; }
-    }
+    :root { --bg:#b8e3f4; --ink:#1f1f1f; --sub:#6b6b6b; --line:#b8e3f4; --accent:#8a6d3b; --card:#ffffff81; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+    nav { position:sticky; top:0; background:rgba(247,245,241,.9); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); z-index:50; }
+    nav .wrap { max-width:900px; margin:0 auto; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; }
+    nav ul { display:flex; gap:24px; list-style:none; }
+    nav a { color:var(--sub); text-decoration:none; font-size:15px; }
+    nav a:hover { color:var(--ink); }
+    header { max-width:900px; margin:0 auto; padding:80px 24px 40px; }
+    header h1 { font-size:40px; letter-spacing:.02em; }
+    header p.tagline { color:var(--sub); margin-top:16px; font-size:18px; }
+    section { max-width:900px; margin:0 auto; padding:40px 24px; scroll-margin-top:96px; }
+    section h2 { font-size:22px; margin-bottom:20px; padding-bottom:10px; border-bottom:1px solid var(--line); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+    .card .thumb { aspect-ratio:4/3; background:#ffffff81; display:flex; align-items:center; justify-content:center; color:var(--sub); font-size:14px; }
+    .card .thumb img { max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block; margin:0 auto; }
+    .card .body { padding:16px; }
+    .card .body h3 { font-size:16px; margin-bottom:6px; }
+    .card .body p { color:var(--sub); font-size:14px; }
+    .about p { color:var(--sub); max-width:640px; }
+    .feature-card { max-width:340px; }
+    .feature-card .body { padding:12px; }
+    .feature-card .body h3 { font-size:15px; }
+    .feature-card .body p { font-size:13px; }
+    .feature-post { padding:8px 0 20px; }
+    .feature-post h3 { font-size:19px; margin-bottom:6px; }
+    .feature-post .date { color:var(--sub); font-size:13px; display:block; margin-bottom:12px; }
+    .feature-post p { color:var(--sub); font-size:14px; max-width:640px; }
+    .more-posts { display:inline-block; color:var(--accent); text-decoration:none; font-size:14px; }
+    .contact { display:flex; gap:20px; flex-wrap:wrap; }
+    .contact a { color:var(--accent); text-decoration:none; }
+    .comment-note { color:var(--sub); font-size:13px; margin:-8px 0 16px; }
+    .comment-fallback { color:var(--sub); font-size:13px; margin-top:12px; }
+    #echothread { min-height:120px; }
+    footer { max-width:900px; margin:0 auto; padding:32px 24px 56px; color:var(--sub); font-size:13px; }
+    @media (max-width:600px) { header h1 { font-size:30px; } nav ul { gap:14px; } }
   </style>
-  <link rel="stylesheet" href="assets/auth.css?v=20261207c" />
+  <link rel="stylesheet" href="assets/auth.css?v=20261208d" />
 </head>
 <body>
-  <nav>
-    <div class="wrap">
-      <button class="logo" type="button" aria-label="打開登入與註冊">laiwenchin</button>
-      <ul>
-        <li><a href="#works">關於我的FD</a></li>
-        <li><a href="#about">關於我</a></li>
-        <li><a href="#blog">日記</a></li>
-        <li><a href="#contact">聯繫</a></li>
-        <li><a href="#comments">留言</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <header>
-    <h1>laiwenchin</h1>
-    <p class="tagline">發現生命體征平穩</p>
-  </header>
-
-  <section id="works">
-    <h2>關於我的FD</h2>
-    <div class="grid">
-      <div class="card feature-card">
-        <div class="thumb"><img src="images/photo_2.jpg" alt=""></div>
-        <div class="body">
-          <h3>廟</h3>
-          <p>樹 開元寺 光</p>
-        </div>
-      </div>
-    </div>
-    <a class="more-posts" href="works.html">查看其他作品 ›</a>
-  </section>
-
-  <section id="about" class="about">
-    <h2>關於我</h2>
-    <p>垂直活著 水平留戀著</p>
-  </section>
-
-  <section id="blog" class="blog">
-    <h2>日記 / 隨筆</h2>
-
-    <article class="feature-post">
-      <h3>那是兩千零八年的一個潮濕下午⋯⋯</h3>
-      <span class="date">2008-3-12</span>
-      <p>那一天我出生了</p>
-    </article>
-
-    <a class="more-posts" href="posts.html">查看其他日記 ›</a>
-  </section>
-
-  <section id="contact">
-    <h2>聯繫</h2>
-    <div class="contact">
-      <a href="mailto:Lwq1737678781@163.com">郵箱</a>
-      <a href="https://y.music.163.com/m/user?id=3304303562&dlt=0846&app_version=9.6.40">音樂賬號 </a>
-      <a href="https://v.douyin.com/_5z5Bnw2lDc/" target="_blank" rel="noopener">社交媒體</a>
-    </div>
-  </section>
-
-  <section id="comments">
-    <h2>留言</h2>
-    <p class="comment-note">需要魔法上網</p>
-    <div id="echothread"
-      data-shortname="laiwenchin"
-      data-api-key="HFmRMWJGp1xP_5dDmTWmJyZppW5x-JRDUdddtwJjE3g">
-    </div>
-    <p class="comment-fallback" id="echothreadFallback" hidden>留言區載入失敗，請確認網路後稍後再試。</p>
-    <script src="https://cdn.echothread.io/widget.js" id="echothreadScript" async></script>
-    <script>
-      (function () {
-        var script = document.getElementById("echothreadScript");
-        var fallback = document.getElementById("echothreadFallback");
-        script.addEventListener("error", function () {
-          fallback.hidden = false;
-        });
-      })();
-    </script>
-  </section>
-
+  <nav><div class="wrap"><button class="logo" type="button" aria-label="打開登入與註冊">laiwenchin</button><ul><li><a href="#works">關於我的FD</a></li><li><a href="#about">關於我</a></li><li><a href="#blog">日記</a></li><li><a href="#contact">聯繫</a></li><li><a href="#comments">留言</a></li></ul></div></nav>
+  <header><h1>laiwenchin</h1><p class="tagline">發現生命體征平穩</p></header>
+  <section id="works"><h2>關於我的FD</h2><div class="grid"><div class="card feature-card"><div class="thumb"><img src="images/photo_2.jpg" alt=""></div><div class="body"><h3>廟</h3><p>樹 開元寺 光</p></div></div></div><a class="more-posts" href="works.html">查看其他作品 ›</a></section>
+  <section id="about" class="about"><h2>關於我</h2><p>垂直活著 水平留戀著</p></section>
+  <section id="blog" class="blog"><h2>日記 / 隨筆</h2><article class="feature-post"><h3>那是兩千零八年的一個潮濕下午⋯⋯</h3><span class="date">2008-3-12</span><p>那一天我出生了</p></article><a class="more-posts" href="posts.html">查看其他日記 ›</a></section>
+  <section id="contact"><h2>聯繫</h2><div class="contact"><a href="mailto:Lwq1737678781@163.com">郵箱</a><a href="https://y.music.163.com/m/user?id=3304303562&dlt=0846&app_version=9.6.40">音樂賬號 </a><a href="https://v.douyin.com/_5z5Bnw2lDc/" target="_blank" rel="noopener">社交媒體</a></div></section>
+  <section id="comments"><h2>留言</h2><p class="comment-note">需要魔法上網</p><div id="echothread" data-shortname="laiwenchin" data-api-key="HFmRMWJGp1xP_5dDmTWmJyZppW5x-JRDUdddtwJjE3g"></div><p class="comment-fallback" id="echothreadFallback" hidden>留言區載入失敗，請確認網路後稍後再試。</p><script src="https://cdn.echothread.io/widget.js" id="echothreadScript" async></script><script>(function(){var s=document.getElementById("echothreadScript"),f=document.getElementById("echothreadFallback");s.addEventListener("error",function(){f.hidden=false;});})();</script></section>
   <footer>© 2026 laiwenchin · 個人主頁</footer>
-
   <div class="drawer-overlay" id="drawerOverlay"></div>
   <aside class="drawer" id="authDrawer" aria-label="登入與註冊側邊欄">
-    <button class="drawer-close" type="button" id="drawerClose" aria-label="關閉側邊欄">×</button>
-    <h3>註冊 / 登入</h3>
-
-    <div class="tabs">
-      <button type="button" id="loginTab" class="active">登入</button>
-      <button type="button" id="registerTab">註冊</button>
-    </div>
-
+    <button class="drawer-close" type="button" id="drawerClose" aria-label="關閉側邊欄">×</button><h3>註冊 / 登入</h3>
+    <div class="tabs"><button type="button" id="loginTab" class="active">登入</button><button type="button" id="registerTab">註冊</button></div>
     <form id="authForm" novalidate>
-      <div class="field">
-        <label for="emailInput">電子郵件</label>
-        <input type="email" id="emailInput" autocomplete="email" required />
-      </div>
-      <div class="field hidden" id="usernameField">
-        <label for="usernameInput">使用者名稱</label>
-        <input type="text" id="usernameInput" autocomplete="username" maxlength="20" />
-      </div>
-      <div class="field">
-        <label for="passwordInput">密碼</label>
-        <input type="password" id="passwordInput" autocomplete="current-password" minlength="6" required />
-      </div>
-      <button type="submit" class="auth-submit" id="authSubmit">登入</button>
-      <p class="auth-status" id="authStatus"></p>
+      <div class="field"><label for="emailInput">電子郵件</label><input type="email" id="emailInput" autocomplete="email" required /></div>
+      <div class="field hidden" id="usernameField"><label for="usernameInput">使用者名稱</label><input type="text" id="usernameInput" autocomplete="username" maxlength="20" /></div>
+      <div class="field"><label for="passwordInput">密碼</label><input type="password" id="passwordInput" autocomplete="current-password" minlength="6" required /></div>
+      <button type="submit" class="auth-submit" id="authSubmit">登入</button><p class="auth-status" id="authStatus"></p>
     </form>
-
-    <div class="user-panel hidden" id="userPanel">
-      <p>已登入：<span id="userEmail"></span></p>
-      <button type="button" class="logout-btn" id="logoutBtn">登出</button>
-    </div>
+    <div class="user-panel hidden" id="userPanel"><p>已登入：<span id="userEmail"></span></p><button type="button" class="logout-btn" id="logoutBtn">登出</button></div>
   </aside>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/auth.js"></script>
+  <script src="assets/auth.js?v=20261208d"></script>
 </body>
 </html>
