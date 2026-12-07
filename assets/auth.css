@@ -1,8 +1,10 @@
 nav { z-index: 50; }
 nav .logo {
-  font-weight: 700; letter-spacing: .05em; cursor: pointer;
-  background: none; border: 0; font: inherit; color: var(--ink);
+  font-weight: 700; letter-spacing: .08em; cursor: pointer;
+  background: none; border: 0; font: inherit; color: var(--accent);
+  border-bottom: 1px dashed var(--accent); padding-bottom: 2px;
 }
+nav .logo:hover { opacity: .75; }
 .drawer-overlay {
   position: fixed; inset: 0; background: rgba(31,31,31,.25);
   opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 999;
@@ -42,5 +44,19 @@ body.drawer-open .drawer { transform: translateX(0); }
 .logout-btn {
   width: 100%; padding: 10px 0; border: 1px solid var(--line);
   background: #fff; border-radius: 10px; cursor: pointer; color: var(--ink);
+}
+.auth-account-bar {
+  position: fixed; right: 16px; bottom: 16px; z-index: 900;
+  display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px);
+  background: rgba(255,255,255,.9); border: 1px solid var(--line); border-radius: 12px;
+  padding: 8px 12px; font-size: 12px; color: var(--sub);
+  box-shadow: 0 4px 14px rgba(31,31,31,.12);
+}
+.auth-account-email {
+  max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.auth-account-logout {
+  border: 0; background: none; color: var(--accent); cursor: pointer;
+  font-size: 12px; padding: 0; white-space: nowrap;
 }
 .hidden { display: none; }
