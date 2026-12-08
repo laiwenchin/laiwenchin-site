@@ -98,12 +98,14 @@
     .comment-mail p { color:var(--sub); font-size:14px; margin-bottom:12px; }
     .mail-title { font-family:var(--serif); font-size:15px; font-weight:600; color:var(--ink); margin-bottom:10px; }
     .comment-mail input, .comment-mail textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:14px; margin-bottom:10px; font-family:inherit; color:var(--ink); }
+.comment-mail input[readonly] { background:#f3f7f8; color:var(--sub); }
     .comment-mail textarea { min-height:84px; resize:vertical; }
     .mail-link { display:inline-block; color:var(--accent); text-decoration:none; font-size:14px; border:1px solid var(--accent); border-radius:10px; padding:9px 16px; background:transparent; cursor:pointer; }
     .mail-link:hover { background:var(--accent); color:#fff; }
     .mail-link:disabled { opacity:.55; cursor:not-allowed; }
     .form-status { margin-top:10px; font-size:13px; color:var(--sub); }
     .form-status.ok { color:var(--accent); }
+    .login-note { color:var(--sub); font-size:12px; margin-top:8px; }
 
     footer { max-width:900px; margin:0 auto; padding:32px 24px 56px; color:var(--sub); font-size:13px; }
 
@@ -118,7 +120,7 @@
       nav ul { gap:10px; overflow-x:auto; }
     }
   </style>
-  <link rel="stylesheet" href="assets/auth.css?v=20261208f" />
+  <link rel="stylesheet" href="assets/auth.css?v=20261208g" />
 </head>
 <body>
   <nav><div class="wrap"><button class="logo" type="button" aria-label="打開登入與註冊">laiwenchin</button><ul><li><a href="#works">關於我的FD</a></li><li><a href="#about">關於我</a></li><li><a href="#blog">日記</a></li><li><a href="#comments">留言</a></li><li><a href="#contact">聯繫</a></li></ul></div></nav>
@@ -126,7 +128,7 @@
   <section id="works"><h2>關於我的FD</h2><div class="grid"><div class="card feature-card"><div class="thumb"><img src="images/photo_4.jpg" alt=""></div><div class="body"><h3>門</h3><div class="meta"><p>茶 陳綺貞 澀</p><span class="year">2026</span></div></div></div></div><a class="more-posts" href="works.html">查看其他作品 ›</a></section>
   <section id="about" class="about"><h2>關於我</h2><p>垂直活著 水平留戀著</p></section>
   <section id="blog" class="blog"><h2>日記 / 隨筆</h2><article class="feature-post"><h3>那是兩千零八年的一個潮濕下午⋯⋯</h3><span class="date">2008-3-12</span><p>那一天我出生了</p></article><a class="more-posts" href="posts.html">查看其他日記 ›</a></section>
-  <section id="comments"><h2>留言</h2><div class="comment-mail"><p class="mail-title">Q&A</p><p>私下留話給我：填好後直接送出，訊息只送到我的信箱，網站上其他人看不到。</p><form id="mailForm" novalidate><input type="hidden" name="access_key" id="mailKey" value="a522389f-2254-46a6-860b-90cbb1788fc5" /><input type="hidden" name="subject" value="來自 laiwenchin 網站的留言" /><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" /><input type="text" id="mailName" name="name" placeholder="你的稱呼" autocomplete="off" /><textarea id="mailBody" name="message" placeholder="想說的話…"></textarea><button type="submit" class="mail-link" id="mailSend">送出留言</button><p class="form-status" id="mailStatus" hidden></p></form></div><p class="comment-note">留言板需要魔法上網</p><div id="echothread" data-shortname="laiwenchin" data-api-key="HFmRMWJGp1xP_5dDmTWmJyZppW5x-JRDUdddtwJjE3g"></div><p class="comment-fallback" id="echothreadFallback" hidden>留言區載入失敗，請確認網路後稍後再試。</p><script src="https://cdn.echothread.io/widget.js" id="echothreadScript" async></script><script>(function(){var s=document.getElementById("echothreadScript"),f=document.getElementById("echothreadFallback");s.addEventListener("error",function(){f.hidden=false;});})();</script></section>
+  <section id="comments"><h2>留言</h2><div class="comment-mail"><p class="mail-title">Q&A</p><p>私下留話給我：填好後直接送出，訊息只送到我的信箱，網站上其他人看不到。</p><form id="mailForm" novalidate><input type="hidden" name="access_key" id="mailKey" value="a522389f-2254-46a6-860b-90cbb1788fc5" /><input type="hidden" name="subject" value="來自 laiwenchin 網站的留言" /><input type="hidden" name="email" id="mailEmail" /><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" /><input type="text" id="mailName" name="name" placeholder="登入郵箱（自動填入）" autocomplete="off" /><textarea id="mailBody" name="message" placeholder="想說的話…"></textarea><button type="submit" class="mail-link" id="mailSend">送出留言</button><p class="form-status" id="mailStatus" hidden></p><p class="login-note">需登入後才能留言</p></form></div><p class="comment-note">留言板需要魔法上網</p><div id="echothread" data-shortname="laiwenchin" data-api-key="HFmRMWJGp1xP_5dDmTWmJyZppW5x-JRDUdddtwJjE3g"></div><p class="comment-fallback" id="echothreadFallback" hidden>留言區載入失敗，請確認網路後稍後再試。</p><script src="https://cdn.echothread.io/widget.js" id="echothreadScript" async></script><script>(function(){var s=document.getElementById("echothreadScript"),f=document.getElementById("echothreadFallback");s.addEventListener("error",function(){f.hidden=false;});})();</script></section>
   <section id="contact"><h2>聯繫</h2><div class="contact"><a href="mailto:Lwq1737678781@163.com">郵箱</a><a href="https://y.music.163.com/m/user?id=3304303562&dlt=0846&app_version=9.6.40">音樂帳號 </a><a href="https://v.douyin.com/_5z5Bnw2lDc/" target="_blank" rel="noopener">社交媒體</a></div></section>
   <footer>© 2026 laiwenchin · 個人主頁</footer>
   <div class="drawer-overlay" id="drawerOverlay"></div>
@@ -167,15 +169,22 @@
       var b=(document.getElementById('mailBody').value||'').trim();
       var key=(document.getElementById('mailKey').value||'').trim();
       mailStatus.classList.remove('ok');
+      if(!window.siteSession){
+        mailStatus.hidden=false;
+        mailStatus.textContent='請先登入後再留言。';
+        if(window.openSiteDrawer) window.openSiteDrawer();
+        return;
+      }
       if(!b){ mailStatus.hidden=false; mailStatus.textContent='先填好想說的話。'; return; }
       if(!key || key.indexOf('YOUR_')===0){ mailStatus.hidden=false; mailStatus.textContent='留言表單尚未配置好，稍等一下再試。'; return; }
       if(mailSending) return;
       mailSending=true; mailSend.disabled=true;
       mailStatus.hidden=false; mailStatus.textContent='送出中…';
-      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:key,name:n,message:b,subject:'來自 laiwenchin 網站的留言',botcheck:false})})
+      var e=(document.getElementById('mailEmail').value||'').trim();
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:key,email:e,name:n,message:b,subject:'來自 laiwenchin 網站的留言',botcheck:false})})
         .then(function(r){ return r.json(); })
         .then(function(data){
-          if(data && data.success){ mailStatus.classList.add('ok'); mailStatus.textContent='已送出，謝謝你。'; mailForm.reset(); }
+          if(data && data.success){ mailStatus.classList.add('ok'); mailStatus.textContent='已送出，謝謝你。'; mailForm.reset(); if(window.siteUser){ var mn=document.getElementById('mailName'), me=document.getElementById('mailEmail'); if(mn) mn.value=window.siteUser.email; if(me) me.value=window.siteUser.email; } }
           else { mailStatus.textContent='送出失敗，稍後再試一次。'; }
         })
         .catch(function(){ mailStatus.textContent='網路不穩，稍後再試。'; })
@@ -197,6 +206,6 @@
   })();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/auth.js?v=20261208d"></script>
+  <script src="assets/auth.js?v=20261208e"></script>
 </body>
 </html>
