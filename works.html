@@ -5,6 +5,7 @@
   <style>
     :root { --bg:#e6f1f5; --ink:#1c2830; --sub:#5a6a72; --line:#c4d8e0; --accent:#35707a; --card:rgba(255,255,255,.78); --serif:"Songti TC","Noto Serif TC","Source Han Serif TC",Georgia,serif; }
     * { margin:0; padding:0; box-sizing:border-box; }
+    img { border:0; }
     body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; -webkit-font-smoothing:antialiased; }
     nav { position:sticky; top:0; background:rgba(230,241,245,.86); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
     nav .wrap { max-width:900px; margin:0 auto; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; }
@@ -28,7 +29,9 @@
     .lightbox { position:fixed; inset:0; z-index:100; background:rgba(15,25,30,.88); display:none; align-items:center; justify-content:center; }
     .lightbox.open { display:flex; }
     .lb-stage { max-width:90vw; max-height:90vh; display:flex; align-items:center; justify-content:center; }
-    .lb-stage img { max-width:90vw; max-height:90vh; object-fit:contain; touch-action:none; border:0; outline:0; background:transparent; border-radius:0; box-shadow:none; }
+    .lb-stage img { max-width:90vw; max-height:90vh; object-fit:contain; touch-action:none; border:0; outline:0; background:transparent; border-radius:0; box-shadow:none; -webkit-transform:translateZ(0); transform:translateZ(0); will-change:transform; user-select:none; -webkit-user-select:none; }
+    body.lb-open .card { border-color:transparent; background:transparent; }
+    body.lb-open .card .thumb { background:transparent; }
     .lb-close { position:absolute; top:18px; right:22px; background:none; border:none; color:#fff; font-size:28px; cursor:pointer; }
     .lb-hint { position:absolute; bottom:26px; left:50%; transform:translateX(-50%); color:rgba(255,255,255,.65); font-size:12px; letter-spacing:.05em; }
     body.lb-open { overflow:hidden; }
@@ -63,8 +66,9 @@
   <script>
   (function(){
     var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImage');
-    var scale=1, panX=0, panY=0, lastDist=null, lastX=null, lastY=null, dragging=false;
-    function apply(){ lbImg.style.transform='translate('+panX+'px,'+panY+'px) scale('+scale+')'; }
+    var scale=1, panX=0, panY=0, lastDist=null, lastX=null, lastY=null, dragging=false, raf=null;
+    function apply(){ lbImg.style.transform='translate('+panX+'px,'+panY+'px) scale('+scale+') translateZ(0)'; }
+    function schedule(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=null; apply(); }); }
     function clamp(v){ return Math.min(4, Math.max(0.5, v)); }
     function open(src,alt){ lbImg.src=src; lbImg.alt=alt||''; scale=1; panX=0; panY=0; apply(); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.classList.add('lb-open'); }
     function close(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.classList.remove('lb-open'); }
@@ -74,16 +78,17 @@
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
     function touchDist(t){ return Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY); }
     lbImg.addEventListener('touchstart',function(e){
+      e.preventDefault();
       if(e.touches.length===2){ lastDist=touchDist(e.touches); }
       else if(e.touches.length===1){ lastX=e.touches[0].clientX; lastY=e.touches[0].clientY; dragging=true; }
     },{passive:false});
     lbImg.addEventListener('touchmove',function(e){
       e.preventDefault();
-      if(e.touches.length===2 && lastDist){ var d=touchDist(e.touches); scale=clamp(scale*d/lastDist); lastDist=d; apply(); }
-      else if(e.touches.length===1 && dragging){ panX+=e.touches[0].clientX-lastX; panY+=e.touches[0].clientY-lastY; lastX=e.touches[0].clientX; lastY=e.touches[0].clientY; apply(); }
+      if(e.touches.length===2 && lastDist){ var d=touchDist(e.touches); scale=clamp(scale*d/lastDist); lastDist=d; schedule(); }
+      else if(e.touches.length===1 && dragging){ panX+=e.touches[0].clientX-lastX; panY+=e.touches[0].clientY-lastY; lastX=e.touches[0].clientX; lastY=e.touches[0].clientY; schedule(); }
     },{passive:false});
     lbImg.addEventListener('touchend',function(e){ if(e.touches.length===0){ dragging=false; lastDist=null; } });
-    lbImg.addEventListener('wheel',function(e){ e.preventDefault(); scale=clamp(scale*(e.deltaY<0?1.1:1/1.1)); apply(); },{passive:false});
+    lbImg.addEventListener('wheel',function(e){ e.preventDefault(); scale=clamp(scale*(e.deltaY<0?1.1:1/1.1)); schedule(); },{passive:false});
   })();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/auth.js?v=20261208d"></script>
