@@ -20,9 +20,8 @@
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('site-theme');
         var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       } catch (e) {}
     })();
   </script>
@@ -144,10 +143,10 @@
     }
   </style>
   <link rel="stylesheet" href="assets/auth.css?v=20261208g" />
-  <link rel="stylesheet" href="assets/site.css?v=20261208a" />
+  <link rel="stylesheet" href="assets/site.css?v=20261208b" />
 </head>
 <body>
-  <nav><div class="wrap"><button class="logo" type="button" aria-label="打開登入與註冊">laiwenchin</button><button class="theme-toggle" type="button" aria-label="切換深淺色" aria-pressed="false">◑</button><ul><li><a href="#works">關於我的FD</a></li><li><a href="#about">關於我</a></li><li><a href="#blog">日記</a></li><li><a href="#comments">留言</a></li><li><a href="#contact">聯繫</a></li></ul></div></nav>
+  <nav><div class="wrap"><button class="logo" type="button" aria-label="打開登入與註冊">laiwenchin</button><ul><li><a href="#works">關於我的FD</a></li><li><a href="#about">關於我</a></li><li><a href="#blog">日記</a></li><li><a href="#comments">留言</a></li><li><a href="#contact">聯繫</a></li></ul></div></nav>
   <header><h1>laiwenchin</h1><p class="tagline">發現生命體徵平穩</p></header>
   <section id="works"><h2>關於我的FD</h2><div class="grid"><div class="card feature-card"><div class="thumb"><img loading="lazy" decoding="async" src="images/photo_4.jpg" alt=""></div><div class="body"><h3>門</h3><div class="meta"><p>茶 陳綺貞 澀</p><span class="year">2026</span></div></div></div></div><a class="more-posts" href="works.html">查看其他作品 ›</a></section>
   <section id="about" class="about"><h2>關於我</h2><p>垂直活著 水平留戀著</p></section>
@@ -247,6 +246,6 @@
   <button class="back-top" type="button" aria-label="回到頂部">↑</button>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/auth.js?v=20261208e"></script>
-  <script src="assets/site.js?v=20261208a"></script>
+  <script src="assets/site.js?v=20261208b"></script>
 </body>
 </html>
