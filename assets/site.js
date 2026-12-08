@@ -1,26 +1,15 @@
 (function () {
   var root = document.documentElement;
-  var toggle = document.querySelector('.theme-toggle');
   var backTop = document.querySelector('.back-top');
 
-  function applyTheme(theme) {
-    root.dataset.theme = theme;
-    try { localStorage.setItem('site-theme', theme); } catch (e) {}
-    if (toggle) {
-      toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      toggle.textContent = theme === 'dark' ? '◐' : '◑';
-    }
+  function applyTheme() {
+    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'dark' : 'light';
   }
 
-  var saved = null;
-  try { saved = localStorage.getItem('site-theme'); } catch (e) {}
-  var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  applyTheme(saved || (systemDark ? 'dark' : 'light'));
-
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
-    });
+  applyTheme();
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
   }
 
   if (backTop) {

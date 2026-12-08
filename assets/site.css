@@ -2,7 +2,6 @@
 
 :root {
   --card-soft: #ffffff;
-  --toggle-bg: rgba(255, 255, 255, .65);
 }
 
 [data-theme="dark"] {
@@ -13,7 +12,6 @@
   --accent: #72b3bb;
   --card: rgba(27, 39, 46, .82);
   --card-soft: #1d2b32;
-  --toggle-bg: rgba(255, 255, 255, .08);
 }
 
 html {
@@ -71,26 +69,6 @@ nav {
 .logout-btn {
   background: var(--card-soft);
   color: var(--ink);
-}
-
-.theme-toggle {
-  background: var(--toggle-bg);
-  border: 1px solid var(--line);
-  color: var(--sub);
-  border-radius: 10px;
-  width: 38px;
-  height: 34px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: 17px;
-  line-height: 1;
-}
-
-.theme-toggle:hover {
-  color: var(--ink);
-  border-color: var(--accent);
 }
 
 .back-top {
