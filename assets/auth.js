@@ -28,12 +28,17 @@ const accountEmail = accountBar.querySelector(".auth-account-email");
 const accountLogout = accountBar.querySelector(".auth-account-logout");
 
 let mode = "login";
+let siteSession = null;
+let siteUser = null;
 const authClient = window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY
   ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
 
+window.siteSession = siteSession;
+window.siteUser = null;
 function openDrawer() { body.classList.add("drawer-open"); }
 function closeDrawer() { body.classList.remove("drawer-open"); }
+window.openSiteDrawer = openDrawer;
 
 function setMode(nextMode) {
   mode = nextMode;
@@ -51,6 +56,8 @@ function updateSession(session) {
     const email = session.user.email || "";
     const metadata = session.user.user_metadata || {};
     const displayName = metadata.username || (email ? email.split("@")[0] : "訪客");
+    siteSession = session;
+    siteUser = { email: email, name: displayName };
     userPanel.classList.remove("hidden");
     authForm.classList.add("hidden");
     userEmail.textContent = displayName;
@@ -58,10 +65,25 @@ function updateSession(session) {
     accountEmail.textContent = `Hello, ${displayName}`;
     accountEmail.title = email;
   } else {
+    siteSession = null;
+    siteUser = null;
     userPanel.classList.add("hidden");
     authForm.classList.remove("hidden");
     accountBar.classList.add("hidden");
   }
+  var mailSendBtn = document.getElementById('mailSend');
+  if (mailSendBtn) mailSendBtn.disabled = !siteSession;
+  var mailName = document.getElementById('mailName');
+  var mailEmail = document.getElementById('mailEmail');
+  if (siteUser) {
+    if (mailName) { mailName.value = siteUser.email; mailName.readOnly = true; }
+    if (mailEmail) mailEmail.value = siteUser.email;
+  } else {
+    if (mailName) { mailName.value = ""; mailName.readOnly = false; }
+    if (mailEmail) mailEmail.value = "";
+  }
+  window.siteSession = siteSession;
+  window.siteUser = siteUser;
 }
 
 async function handleLogout() {
