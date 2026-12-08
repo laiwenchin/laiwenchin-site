@@ -191,7 +191,7 @@
       mailStatus.hidden=false; mailStatus.textContent='送出中…';
       var senderEmail=(document.getElementById('mailEmail').value||'').trim();
       var controller=new AbortController();
-      var timer=setTimeout(function(){ controller.abort(); },12000);
+      var timer=setTimeout(function(){ controller.abort(); },6000);
       fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},signal:controller.signal,body:JSON.stringify({access_key:key,email:senderEmail,name:n,message:b,subject:'來自 laiwenchin 網站的留言',botcheck:false})})
         .then(function(r){ return r.text().then(function(text){ var data=null; try{ data=JSON.parse(text); }catch(_){} return {ok:r.ok,status:r.status,data:data}; }); })
         .then(function(res){
@@ -218,7 +218,7 @@
       else if(e.touches.length===1 && dragging){ panX+=e.touches[0].clientX-lastX; panY+=e.touches[0].clientY-lastY; lastX=e.touches[0].clientX; lastY=e.touches[0].clientY; schedule(); }
     },{passive:false});
     lbImg.addEventListener('touchend',function(e){ if(e.touches.length===0){ dragging=false; lastDist=null; } });
-    lbImg.addEventListener('wheel',function(e){ e.preventDefault(); scale=clamp(scale*(e.deltaY<0?1.1:1/1.1)); schedule(); },{passive:false});
+    lbImg.addEventListener('wheel',function(e){ e.preventDefault(); scale=clamp(scale*(e.deltaY<0?1.1:1/1.1)); schedule(); });
   })();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
