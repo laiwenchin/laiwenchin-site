@@ -131,6 +131,74 @@ nav {
   color: var(--accent);
 }
 
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 25, 30, .88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lb-stage {
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lb-stage img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  touch-action: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lb-close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.lb-hint {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, .65);
+  font-size: 12px;
+  letter-spacing: .05em;
+}
+
+body.lb-open {
+  overflow: hidden;
+}
+
+#featureImage {
+  transition: opacity .45s ease;
+}
+
 .drawer {
   background: var(--card);
 }
