@@ -96,7 +96,9 @@
     #echothread { min-height:120px; }
     .comment-mail { background:rgba(255,255,255,.65); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:20px; }
     .comment-mail p { color:var(--sub); font-size:14px; margin-bottom:12px; }
-    .mail-link { display:inline-block; color:var(--accent); text-decoration:none; font-size:14px; border:1px solid var(--accent); border-radius:10px; padding:9px 16px; }
+    .comment-mail input, .comment-mail textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:14px; margin-bottom:10px; font-family:inherit; color:var(--ink); }
+    .comment-mail textarea { min-height:84px; resize:vertical; }
+    .mail-link { display:inline-block; color:var(--accent); text-decoration:none; font-size:14px; border:1px solid var(--accent); border-radius:10px; padding:9px 16px; background:transparent; cursor:pointer; }
     .mail-link:hover { background:var(--accent); color:#fff; }
 
     footer { max-width:900px; margin:0 auto; padding:32px 24px 56px; color:var(--sub); font-size:13px; }
@@ -121,7 +123,7 @@
   <section id="about" class="about"><h2>關於我</h2><p>垂直活著 水平留戀著</p></section>
   <section id="blog" class="blog"><h2>日記 / 隨筆</h2><article class="feature-post"><h3>那是兩千零八年的一個潮濕下午⋯⋯</h3><span class="date">2008-3-12</span><p>那一天我出生了</p></article><a class="more-posts" href="posts.html">查看其他日記 ›</a></section>
   <section id="contact"><h2>聯繫</h2><div class="contact"><a href="mailto:Lwq1737678781@163.com">郵箱</a><a href="https://y.music.163.com/m/user?id=3304303562&dlt=0846&app_version=9.6.40">音樂帳號 </a><a href="https://v.douyin.com/_5z5Bnw2lDc/" target="_blank" rel="noopener">社交媒體</a></div></section>
-  <section id="comments"><h2>留言</h2><div class="comment-mail"><p>想直接寄信給我？點下面按鈕會打開郵件應用，訊息直接送到我的信箱。</p><a class="mail-link" href="mailto:Lwq1737678781@163.com?subject=來自 laiwenchin 網站的留言">寫信給我</a></div><p class="comment-note">留言板需要魔法上網</p><div id="echothread" data-shortname="laiwenchin" data-api-key="HFmRMWJGp1xP_5dDmTWmJyZppW5x-JRDUdddtwJjE3g"></div><p class="comment-fallback" id="echothreadFallback" hidden>留言區載入失敗，請確認網路後稍後再試。</p><script src="https://cdn.echothread.io/widget.js" id="echothreadScript" async></script><script>(function(){var s=document.getElementById("echothreadScript"),f=document.getElementById("echothreadFallback");s.addEventListener("error",function(){f.hidden=false;});})();</script></section>
+  <section id="comments"><h2>留言</h2><div class="comment-mail"><p>私下留話給我：填好後點按鈕，訊息只送到我的信箱，網站上其他人看不到。</p><form id="mailForm" novalidate><input type="text" id="mailName" placeholder="你的稱呼" autocomplete="off" /><textarea id="mailBody" placeholder="想說的話…"></textarea><button type="submit" class="mail-link" id="mailSend">寫信給我</button></form></div><p class="comment-note">留言板需要魔法上網</p><div id="echothread" data-shortname="laiwenchin" data-api-key="HFmRMWJGp1xP_5dDmTWmJyZppW5x-JRDUdddtwJjE3g"></div><p class="comment-fallback" id="echothreadFallback" hidden>留言區載入失敗，請確認網路後稍後再試。</p><script src="https://cdn.echothread.io/widget.js" id="echothreadScript" async></script><script>(function(){var s=document.getElementById("echothreadScript"),f=document.getElementById("echothreadFallback");s.addEventListener("error",function(){f.hidden=false;});})();</script></section>
   <footer>© 2026 laiwenchin · 個人主頁</footer>
   <div class="drawer-overlay" id="drawerOverlay"></div>
   <aside class="drawer" id="authDrawer" aria-label="登入與註冊側邊欄">
@@ -153,6 +155,16 @@
     document.getElementById('lbClose').addEventListener('click',close);
     lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+    var mailForm=document.getElementById('mailForm');
+    mailForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      var n=(document.getElementById('mailName').value||'').trim();
+      var b=(document.getElementById('mailBody').value||'').trim();
+      var body=(n?'稱呼：'+n+'
+
+':'')+b;
+      location.href='mailto:Lwq1737678781@163.com?subject='+encodeURIComponent('來自 laiwenchin 網站的留言')+'&body='+encodeURIComponent(body);
+    });
     function touchDist(t){ return Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY); }
     lbImg.addEventListener('touchstart',function(e){
       e.preventDefault();
