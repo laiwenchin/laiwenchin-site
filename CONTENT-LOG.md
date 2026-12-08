@@ -7,6 +7,7 @@
 ### 作品
 | 标题 | 图片 | 页面 |
 | --- | --- | --- |
+| 湯 | images/photo_6.jpg | works.html |
 | 門 | images/photo_4.jpg | works.html |
 | 蘇 | images/photo_3.jpg | works.html |
 | 廟 | images/photo_2.jpg | works.html |
