@@ -1,4 +1,5 @@
 /* Shared site styles: dark mode, back-to-top, and static-page details. */
+
 :root {
   --card-soft: #ffffff;
 }
@@ -154,6 +155,13 @@ nav {
 
 img {
   max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  section {
+    padding-top: 20px;
+    scroll-margin-top: 68px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
