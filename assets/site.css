@@ -1,5 +1,4 @@
 /* Shared site styles: dark mode, back-to-top, and static-page details. */
-
 :root {
   --card-soft: #ffffff;
 }
@@ -69,6 +68,28 @@ nav {
 .logout-btn {
   background: var(--card-soft);
   color: var(--ink);
+}
+
+.login-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.login-open-link {
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.login-open-link:hover {
+  background: var(--accent);
+  color: #fff;
 }
 
 .back-top {

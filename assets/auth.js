@@ -18,6 +18,8 @@ const authStatus = document.getElementById("authStatus");
 const userPanel = document.getElementById("userPanel");
 const userEmail = document.getElementById("userEmail");
 const logoutBtn = document.getElementById("logoutBtn");
+const loginOpenBtn = document.getElementById("loginOpenBtn");
+const loginNoteText = document.getElementById("loginNoteText");
 const footer = document.querySelector("footer");
 
 const accountBar = document.createElement("div");
@@ -82,6 +84,10 @@ function updateSession(session) {
     if (mailName) { mailName.value = ""; mailName.readOnly = false; }
     if (mailEmail) mailEmail.value = "";
   }
+  if (loginNoteText) {
+    loginNoteText.textContent = siteSession ? "已登入，可直接留言。" : "請先登入：點左上角「laiwenchin」打開登入視窗，或點下方按鈕登入。";
+  }
+  if (loginOpenBtn) loginOpenBtn.classList.toggle("hidden", !!siteSession);
   window.siteSession = siteSession;
   window.siteUser = siteUser;
 }
@@ -96,6 +102,7 @@ async function handleLogout() {
 }
 
 logo.addEventListener("click", openDrawer);
+if (loginOpenBtn) loginOpenBtn.addEventListener("click", openDrawer);
 overlay.addEventListener("click", closeDrawer);
 drawerClose.addEventListener("click", closeDrawer);
 document.addEventListener("keydown", (event) => {
