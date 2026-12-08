@@ -13,7 +13,7 @@ nav .logo {
 nav .logo:hover { opacity: .75; }
 
 nav {
-  background: rgba(247,245,241,.9);
+  background: rgba(230,241,245,.86);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -48,7 +48,7 @@ footer {
 }
 .drawer {
   position: fixed; top: 0; right: 0; width: min(320px, 84vw); height: 100%;
-  background: #f7f5f1; box-shadow: -8px 0 24px rgba(0,0,0,.12);
+  background: #eef4f6; box-shadow: -8px 0 24px rgba(0,0,0,.12);
   transform: translateX(100%); transition: transform .25s; z-index: 1000;
   padding: 28px 24px; overflow-y: auto;
 }
