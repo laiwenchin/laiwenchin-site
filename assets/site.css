@@ -42,8 +42,28 @@ nav {
 }
 
 .comment-mail {
+  display: block;
   background: var(--card);
+  border: 1px solid var(--line);
   border-color: var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.comment-mail p {
+  color: var(--sub);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.mail-title {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
 }
 
 .comment-mail input,
@@ -53,9 +73,62 @@ nav {
   color: var(--ink);
 }
 
+.comment-mail input,
+.comment-mail textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 10px;
+  font-family: inherit;
+}
+
+.comment-mail textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
 .comment-mail input[readonly] {
   background: var(--card);
   color: var(--sub);
+}
+
+.mail-link {
+  display: inline-block;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 9px 16px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mail-link:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.mail-link:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.mail-link[hidden] {
+  display: none;
+}
+
+.form-status {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.form-status.ok {
+  color: var(--accent);
 }
 
 .drawer {
