@@ -54,14 +54,14 @@
     @media (max-width:600px) { nav ul { gap:14px; } }
   </style>
   <link rel="stylesheet" href="assets/auth.css?v=20261208g" />
-  <link rel="stylesheet" href="assets/site.css?v=20261208d" />
+  <link rel="stylesheet" href="assets/site.css?v=20261213a" />
 </head>
 <body>
-  <nav><div class="wrap"><button class="logo" type="button" aria-label="打開登入與註冊">laiwenchin</button><ul><li><a href="index.html#works">返回主頁</a></li></ul></div></nav>
-  <section><a class="back" href="index.html#works">‹ 返回主頁作品</a><h1>關於我的FD</h1><div class="grid"><div class="card"><div class="thumb"><img loading="lazy" decoding="async" src="https://aka.doubaocdn.com/s/yjNFGJLOKL" alt=""></div><div class="body"><h3>湯</h3><div class="meta"><p>棕 河粉 秋</p><span class="year">2026</span></div></div></div><div class="card"><div class="thumb"><img loading="lazy" decoding="async" src="images/photo_4.jpg" alt=""></div><div class="body"><h3>門</h3><div class="meta"><p>茶 陳綺貞 澀</p><span class="year">2026</span></div></div></div><div class="card"><div class="thumb"><img loading="lazy" decoding="async" src="images/photo_3.jpg" alt=""></div><div class="body"><h3>蘇</h3><div class="meta"><p>綠 拍立得 蘇</p><span class="year">2025</span></div></div></div><div class="card"><div class="thumb"><img loading="lazy" decoding="async" src="images/photo_2.jpg" alt=""></div><div class="body"><h3>廟</h3><div class="meta"><p>樹 開元寺 光</p><span class="year">2025</span></div></div></div><div class="card"><div class="thumb"><img loading="lazy" decoding="async" src="images/photo_1.jpg" alt=""></div><div class="body"><h3>相</h3><div class="meta"><p>黃 太陽下 她</p><span class="year">2025</span></div></div></div></div></section>
+  <nav><div class="wrap"><button class="logo" type="button" aria-label="打開登入與註冊" aria-controls="authDrawer" aria-expanded="false">laiwenchin</button><ul><li><a href="index.html#works">返回主頁</a></li></ul></div></nav>
+  <section><a class="back" href="index.html#works">‹ 返回主頁作品</a><h1>關於我的FD</h1><div class="grid"><div class="card"><div class="thumb"><img loading="lazy" decoding="async" width="360" height="480" tabindex="0" role="button" aria-label="打開《湯》大圖" src="images/photo_6.svg" alt="作品《湯》：棕 河粉 秋"></div><div class="body"><h3>湯</h3><div class="meta"><p>棕 河粉 秋</p><span class="year">2026</span></div></div></div><div class="card"><div class="thumb"><img loading="lazy" decoding="async" width="2689" height="4032" tabindex="0" role="button" aria-label="打開《門》大圖" src="images/photo_4.jpg" alt="作品《門》：茶 陳綺貞 澀"></div><div class="body"><h3>門</h3><div class="meta"><p>茶 陳綺貞 澀</p><span class="year">2026</span></div></div></div><div class="card"><div class="thumb"><img loading="lazy" decoding="async" width="1152" height="2048" tabindex="0" role="button" aria-label="打開《蘇》大圖" src="images/photo_3.jpg" alt="作品《蘇》：綠 拍立得 蘇"></div><div class="body"><h3>蘇</h3><div class="meta"><p>綠 拍立得 蘇</p><span class="year">2025</span></div></div></div><div class="card"><div class="thumb"><img loading="lazy" decoding="async" width="1170" height="780" tabindex="0" role="button" aria-label="打開《廟》大圖" src="images/photo_2.jpg" alt="作品《廟》：樹 開元寺 光"></div><div class="body"><h3>廟</h3><div class="meta"><p>樹 開元寺 光</p><span class="year">2025</span></div></div></div><div class="card"><div class="thumb"><img loading="lazy" decoding="async" width="1536" height="2048" tabindex="0" role="button" aria-label="打開《相》大圖" src="images/photo_1.jpg" alt="作品《相》：黃 太陽下 她"></div><div class="body"><h3>相</h3><div class="meta"><p>黃 太陽下 她</p><span class="year">2025</span></div></div></div></div></section>
   <footer>© 2026 laiwenchin · 個人主頁</footer>
   <div class="drawer-overlay" id="drawerOverlay"></div>
-  <aside class="drawer" id="authDrawer" aria-label="登入與註冊側邊欄">
+  <aside class="drawer" id="authDrawer" aria-label="登入與註冊側邊欄" aria-hidden="true">
     <button class="drawer-close" type="button" id="drawerClose" aria-label="關閉側邊欄">×</button><h3>註冊 / 登入</h3>
     <div class="tabs"><button type="button" id="loginTab" class="active">登入</button><button type="button" id="registerTab">註冊</button></div>
     <form id="authForm" novalidate>
@@ -74,8 +74,8 @@
   </aside>
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lb-close" id="lbClose" type="button" aria-label="關閉">×</button>
-    <div class="lb-stage"><img id="lbImage" alt=""></div>
-    <div class="lb-hint">双指缩放 · 拖动平移</div>
+    <div class="lb-stage"><img id="lbImage" alt="放大圖片"></div>
+    <div class="lb-hint">雙指縮放 · 拖動平移</div>
   </div>
   <script>
   (function(){
@@ -84,9 +84,9 @@
     function apply(){ lbImg.style.transform='translate('+panX+'px,'+panY+'px) scale('+scale+') translateZ(0)'; }
     function schedule(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=null; apply(); }); }
     function clamp(v){ return Math.min(4, Math.max(0.5, v)); }
-    function open(src,alt){ lbImg.src=src; lbImg.alt=alt||''; scale=1; panX=0; panY=0; apply(); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.classList.add('lb-open'); }
-    function close(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.classList.remove('lb-open'); }
-    document.querySelectorAll('.card .thumb img').forEach(function(img){ img.addEventListener('click',function(){ open(img.src,img.alt); }); });
+    var lastFocus=null; function open(src,alt,opener){ lastFocus=opener||document.activeElement; lbImg.src=src; lbImg.alt=alt||''; scale=1; panX=0; panY=0; apply(); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.classList.add('lb-open'); document.getElementById('lbClose').focus(); }
+    function close(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.classList.remove('lb-open'); if(lastFocus&&lastFocus.focus)lastFocus.focus(); }
+    document.querySelectorAll('.card .thumb img').forEach(function(img){ img.addEventListener('click',function(){ open(img.src,img.alt,img); }); img.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(img.src,img.alt,img); } }); });
     document.getElementById('lbClose').addEventListener('click',close);
     lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
@@ -106,7 +106,7 @@
   })();
   </script>
   <button class="back-top" type="button" aria-label="回到頂部">↑</button>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/auth.js?v=20261208f"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/auth.js?v=20261213a"></script>
   <script src="assets/site.js?v=20261208c"></script>
 </body>
 </html>
