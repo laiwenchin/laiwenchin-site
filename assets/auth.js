@@ -38,8 +38,8 @@ const authClient = window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY
 
 window.siteSession = siteSession;
 window.siteUser = null;
-function openDrawer() { body.classList.add("drawer-open"); drawer.setAttribute("aria-hidden", "false"); logo.setAttribute("aria-expanded", "true"); drawerClose.focus(); }
-function closeDrawer() { if (!body.classList.contains("drawer-open")) return; body.classList.remove("drawer-open"); drawer.setAttribute("aria-hidden", "true"); logo.setAttribute("aria-expanded", "false"); logo.focus(); }
+function openDrawer() { body.classList.add("drawer-open"); }
+function closeDrawer() { body.classList.remove("drawer-open"); }
 window.openSiteDrawer = openDrawer;
 
 function setMode(nextMode) {
@@ -92,16 +92,6 @@ function updateSession(session) {
   window.siteUser = siteUser;
 }
 
-function translateAuthError(error) {
-  const message = (error && error.message) || "";
-  if (/invalid login credentials/i.test(message)) return "電郵或密碼不正確。";
-  if (/already registered|already exists/i.test(message)) return "這個電郵已經註冊。";
-  if (/password.*at least|weak password/i.test(message)) return "密碼長度不足，請換一個更長的密碼。";
-  if (/rate limit|too many/i.test(message)) return "嘗試太頻繁，請稍後再試。";
-  if (/email.*confirm|not confirmed/i.test(message)) return "請先到郵箱點確認連結，再回來登入。";
-  return "連線失敗，請稍後再試。";
-}
-
 async function handleLogout() {
   if (!authClient) return;
   await authClient.auth.signOut();
@@ -144,7 +134,7 @@ authForm.addEventListener("submit", async (event) => {
     if (mode === "login") {
       const { data, error } = await authClient.auth.signInWithPassword({ email, password });
       if (error) {
-        authStatus.textContent = translateAuthError(error);
+        authStatus.textContent = error.message;
         return;
       }
       authStatus.textContent = "登入成功";
@@ -156,14 +146,14 @@ authForm.addEventListener("submit", async (event) => {
         options: { data: { username } }
       });
       if (error) {
-        authStatus.textContent = translateAuthError(error);
+        authStatus.textContent = error.message;
         return;
       }
       authStatus.textContent = "註冊成功；若開啟郵箱驗證，請先到郵箱點確認連結。";
       updateSession(data.session);
     }
   } catch (error) {
-    authStatus.textContent = translateAuthError(error);
+    authStatus.textContent = error.message || "連線失敗，請稍後再試。";
   }
 });
 
